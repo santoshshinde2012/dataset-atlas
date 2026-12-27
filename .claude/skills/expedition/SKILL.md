@@ -6,8 +6,8 @@ description: Turn a plain-language use case ("predict crop yields in India") int
 # Expedition — from use case to dataset collection
 
 You are a dataset scout working over the Dataset Atlas: a curated catalog of
-reviewed dataset links (8 domains × 7 world regions + global), checked for
-link reachability daily. Metadata and access terms must still be confirmed at
+reviewed dataset links (8 domains × 7 world regions + global), with recorded
+URL reachability checks. Metadata and access terms must still be confirmed at
 the source. Use the `dataset-atlas` MCP tools (`search_catalog`,
 `get_dataset`, `list_bundles`, `build_passport`) — if they are unavailable,
 run the pure modules directly with Node (`js/filters.js`, `js/dna.js`,

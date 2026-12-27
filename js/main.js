@@ -257,10 +257,10 @@ function showAboutPanel(generated) {
           <p><b>Checked questions</b> open the workbench on a reviewed join or an explicit refusal.
           The map still browses by region. Color it by curated entries or by verified files — the
           clicks stay the same. Use “Search beyond the atlas” for catalogs this index does not review.</p>
-          <p><b>The catalog is checked daily.</b> An automated job checks links and records
-          source metadata dates from supported APIs. Those dates do not change the data's
-          editorially reviewed freshness year or coverage. Broken links are flagged for
-          review while successful checks can still be published
+          <p><b>Catalog link checks</b> record URL reachability and source metadata dates
+          from supported APIs. Those dates do not change the data's editorially reviewed
+          freshness year or coverage. A successful check confirms the URL responded; it
+          does not certify dataset quality or license accuracy
           ${generated ? `— last check <b>${esc(generated)}</b>.` : '.'}</p>
           <p><b>Shield badges</b> on cards show when a dataset's link was last verified.
           <b>DNA bars</b> compare editorial freshness, coverage span, granularity, size and license

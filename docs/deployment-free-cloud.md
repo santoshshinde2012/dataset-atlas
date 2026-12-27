@@ -8,7 +8,7 @@ The checked-in [deployment workflow](../.github/workflows/deploy-pages.yml) runs
 
 In repository **Settings → Pages**, set the build source to **GitHub Actions**. The site is published at `https://<owner>.github.io/<repository>/`. All app asset paths are relative, so the repository subpath works without a base-path setting.
 
-The [daily catalog refresh](../.github/workflows/refresh.yml) commits checked metadata and requests the Pages workflow explicitly. A commit made with `GITHUB_TOKEN` does not trigger a normal push workflow. Dead links create or update one review issue; successful catalog checks can still be published.
+Catalog link checks and source-metadata updates are a local maintenance step (`npm run refresh`). After those catalog changes are committed and pushed to `main`, the Pages workflow publishes the updated `dist/` package.
 
 ## Other static hosts
 
