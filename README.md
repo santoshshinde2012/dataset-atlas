@@ -102,9 +102,8 @@ When editing the catalog, link to the specific dataset page and run `npm run val
 |---|---|---|
 | [CI](.github/workflows/ci.yml) | Push, pull request, or deployment verification | Syntax, unit, catalog, and browser checks |
 | [Deploy](.github/workflows/deploy-pages.yml) | Push to `main` or manual dispatch | Publishes to GitHub Pages only after CI succeeds |
-| [Refresh](.github/workflows/refresh.yml) | Daily schedule or manual dispatch | Checks links, updates verified dates and source metadata, commits safe catalog changes, and requests deployment |
 
-A dead link creates or updates the **Catalog links need review** issue and makes the refresh run fail visibly. Valid checks still reach `main`; the issue remains for a human to replace or remove the broken entry. The current refresh workflow commits validated catalog checks directly and does not create daily pull requests. Review the open issue when maintaining the catalog. Kaggle metadata checks are optional and require `KAGGLE_USERNAME` and `KAGGLE_KEY` repository secrets.
+Catalog link checks and source-metadata updates run locally with `npm run refresh`. A dead link makes that command exit 1 so a maintainer can replace or remove the broken entry. Kaggle metadata checks are optional and use `KAGGLE_USERNAME` and `KAGGLE_KEY` when those environment variables are set.
 
 GitHub Pages publishes only `dist/`, which contains the application shell, browser modules, map data, catalog, and vendored libraries. It excludes repository documentation, test tools, MCP scripts, and local development files. Other static hosts can serve `dist/`; see [deployment guidance](docs/deployment-free-cloud.md).
 
@@ -128,7 +127,7 @@ dist/                   Generated browser-only deployment package (ignored by Gi
 tests/                  Node.js unit tests
 e2e/                    Playwright browser smoke tests
 vendor/                 Runtime D3 and TopoJSON copies and license notices
-.github/workflows/       CI, refresh, and Pages deployment
+.github/workflows/       CI and Pages deployment
 docs/                   Design and deployment notes
 index.html, styles.css  Static application shell and styles
 ```

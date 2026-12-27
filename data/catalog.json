@@ -1676,31 +1676,31 @@
    "coverageKind": "tagged-countries"
   },
   {
-   "title": "Saudi Census 2022: Riyadh Region Population by Age, Citizenship, Gender and Governorate",
-   "description": "Saudi 2022 Census population for the Ar Riyadh region by governorate, citizenship, gender, and age group, with aggregate totals for other regions and all of KSA (2,140 records). Published by the Royal Commission for Riyadh City from GASTAT census data.",
+   "title": "Saudi Census 2022: Population by Age, Gender, Governorate, Nationality and Region",
+   "description": "GASTAT 2022 Census population of Saudi Arabia by detailed age group, gender, governorate, nationality, and region (50,588 records). Hosted on the KAPSARC Data Portal.",
    "domain": "demographics",
    "region": "middle-east",
-   "source": "Royal Commission for Riyadh City Open Data",
-   "sourceType": "gov-portal",
-   "url": "https://opendata.rcrc.gov.sa/explore/dataset/population-by-age-citizenship-gender-and-governorate-2022/",
+   "source": "KAPSARC Data Portal (GASTAT)",
+   "sourceType": "research",
+   "url": "https://datasource.kapsarc.org/explore/dataset/population-by-detailed-age-gender-governorate-nationality-and-region/",
    "formats": [
     "CSV",
     "JSON",
     "XLSX"
    ],
-   "license": "KSA Open Data License",
-   "licenseOpenness": 0.8,
-   "freshnessYear": 2025,
+   "license": "Public Domain",
+   "licenseOpenness": 1,
+   "freshnessYear": 2026,
    "coverageStart": 2022,
    "coverageEnd": 2022,
    "granularity": "admin",
-   "approxSizeMB": 0.2,
+   "approxSizeMB": 2,
    "countries": [
     "SA"
    ],
-   "verified": "2026-11-16",
-   "landingPage": "https://opendata.rcrc.gov.sa/explore/dataset/population-by-age-citizenship-gender-and-governorate-2022/",
-   "providerId": "opendata",
+   "verified": "2026-12-27",
+   "landingPage": "https://datasource.kapsarc.org/explore/dataset/population-by-detailed-age-gender-governorate-nationality-and-region/",
+   "providerId": "datasource",
    "resources": [],
    "coverageKind": "tagged-countries"
   },
@@ -4116,16 +4116,16 @@
    "description": "Model-based county-level prevalence estimates for 40 measures (health outcomes, prevention, risk behaviours, disabilities, social needs) for all US counties, 2024 release (BRFSS 2022).",
    "domain": "health",
    "region": "north-america",
-   "source": "US CDC / data.gov",
+   "source": "US CDC",
    "sourceType": "gov-portal",
-   "url": "https://catalog.data.gov/dataset/places-local-data-for-better-health-county-data-2024-release",
+   "url": "https://data.cdc.gov/500-Cities-Places/PLACES-Local-Data-for-Better-Health-County-Data-20/fu4u-a9bh",
    "formats": [
     "CSV",
     "JSON",
     "API"
    ],
-   "license": "ODbL 1.0",
-   "licenseOpenness": 0.6,
+   "license": "Public Domain",
+   "licenseOpenness": 1,
    "freshnessYear": 2025,
    "coverageStart": 2021,
    "coverageEnd": 2022,
@@ -4134,9 +4134,9 @@
    "countries": [
     "US"
    ],
-   "verified": "2026-12-07",
-   "landingPage": "https://catalog.data.gov/dataset/places-local-data-for-better-health-county-data-2024-release",
-   "providerId": "data-gov",
+   "verified": "2026-12-27",
+   "landingPage": "https://data.cdc.gov/500-Cities-Places/PLACES-Local-Data-for-Better-Health-County-Data-20/fu4u-a9bh",
+   "providerId": "data-cdc-gov",
    "resources": [],
    "coverageKind": "tagged-countries"
   },
@@ -4145,9 +4145,9 @@
    "description": "Survey- and model-based estimates for 100+ chronic disease indicators (diabetes, cancer, tobacco, arthritis) by US state/territory, year, sex and race/ethnicity, with confidence limits.",
    "domain": "health",
    "region": "north-america",
-   "source": "US CDC / data.gov",
+   "source": "US CDC",
    "sourceType": "gov-portal",
-   "url": "https://catalog.data.gov/dataset/u-s-chronic-disease-indicators",
+   "url": "https://data.cdc.gov/Chronic-Disease-Indicators/U-S-Chronic-Disease-Indicators/hksd-2xuw",
    "formats": [
     "CSV",
     "JSON",
@@ -4163,9 +4163,9 @@
    "countries": [
     "US"
    ],
-   "verified": "2026-12-07",
-   "landingPage": "https://catalog.data.gov/dataset/u-s-chronic-disease-indicators",
-   "providerId": "data-gov",
+   "verified": "2026-12-27",
+   "landingPage": "https://data.cdc.gov/Chronic-Disease-Indicators/U-S-Chronic-Disease-Indicators/hksd-2xuw",
+   "providerId": "data-cdc-gov",
    "resources": [],
    "coverageKind": "tagged-countries"
   },
@@ -4752,7 +4752,7 @@
    "region": "oceania",
    "source": "Waka Kotahi NZ Transport Agency Open Data",
    "sourceType": "gov-portal",
-   "url": "https://opendata-nzta.opendata.arcgis.com/datasets/NZTA::crash-analysis-system-cas-data-1/about",
+   "url": "https://opendata-nzta.opendata.arcgis.com/datasets/NZTA::crash-analysis-system-cas-data/about",
    "formats": [
     "CSV",
     "GeoJSON",
@@ -4769,8 +4769,8 @@
    "countries": [
     "NZ"
    ],
-   "verified": "2026-12-14",
-   "landingPage": "https://opendata-nzta.opendata.arcgis.com/datasets/NZTA::crash-analysis-system-cas-data-1/about",
+   "verified": "2026-12-27",
+   "landingPage": "https://opendata-nzta.opendata.arcgis.com/datasets/NZTA::crash-analysis-system-cas-data/about",
    "providerId": "opendata-nzta",
    "resources": [],
    "coverageKind": "tagged-countries"

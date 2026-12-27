@@ -8,7 +8,7 @@ Map-first dataset discovery with a curated catalog. Dependency-free static SPA (
 - `npm run build:site` — prepare the browser-only `dist/` deployment artifact
 - `npm test` — unit tests (node --test, zero dependencies)
 - `npm run validate` — schema-check `data/catalog.json` after editing it
-- `npm run refresh` — liveness sweep + separate source metadata year + `generated` stamp; reviewed data years stay unchanged (also runs daily via `.github/workflows/refresh.yml`)
+- `npm run refresh` — liveness sweep + separate source metadata year + `generated` stamp; reviewed data years stay unchanged
 - `node scripts/atlas-mcp.js` — the agent-facing MCP server (stdio); registered in `.mcp.json` so Claude Code auto-discovers it
 
 ## Architecture (SOLID ES modules)

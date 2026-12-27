@@ -10,9 +10,8 @@
  *    Adapters are a registry — supporting a new host is one entry.
  * 3. Stamps data/catalog.json with a `generated` date (shown in the UI).
  *
- * Run manually (`npm run refresh`) or on a schedule (.github/workflows/
- * refresh.yml, which opens or updates an issue for dead links). Exits 1 when
- * dead links are found so the scheduled run stays red until editorial review.
+ * Run manually (`npm run refresh`). Exits 1 when dead links are found so
+ * editorial review can replace or remove the broken entry.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -103,7 +102,7 @@ const ADAPTERS = [
   },
   {
     // Phase 2 completion: Kaggle metadata via the official API. Activates only
-    // when KAGGLE_USERNAME / KAGGLE_KEY are present (repo secrets in CI, or a
+    // when KAGGLE_USERNAME / KAGGLE_KEY are present (environment variables, or a
     // local ~/.kaggle token exported to the environment); skips silently
     // otherwise so the refresh stays credential-free by default.
     name: 'kaggle',
