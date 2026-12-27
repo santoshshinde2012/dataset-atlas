@@ -408,7 +408,7 @@
       "evidence": "https://www.kaggle.com/datasets/sudalairajkumar/covid19-in-india"
     },
     {
-      "url": "https://catalog.data.gov/dataset/places-local-data-for-better-health-county-data-2024-release",
+      "url": "https://data.cdc.gov/500-Cities-Places/PLACES-Local-Data-for-Better-Health-County-Data-20/fu4u-a9bh",
       "task": "health",
       "countries": [
         "US"
@@ -422,8 +422,8 @@
         "county FIPS",
         "year"
       ],
-      "access": "Choose a distribution from Data.gov. County FIPS identifies US counties; this cannot directly join to India data.",
-      "evidence": "https://catalog.data.gov/dataset/places-local-data-for-better-health-county-data-2024-release"
+      "access": "Choose a distribution from the CDC PLACES county dataset page. County FIPS identifies US counties; this cannot directly join to India data.",
+      "evidence": "https://data.cdc.gov/500-Cities-Places/PLACES-Local-Data-for-Better-Health-County-Data-20/fu4u-a9bh"
     },
     {
       "url": "https://github.com/owid/energy-data",
