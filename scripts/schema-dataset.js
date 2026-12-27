@@ -56,6 +56,14 @@ export function datasetPageHtml(d, { pageUrl, appUrl, jsonLd }) {
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>${esc(d.title)} — Dataset Atlas</title>
 <meta name="description" content="${esc(String(d.description ?? '').slice(0, 240))}" />
+<meta name="theme-color" content="#f3f7fa" />
+<meta property="og:title" content="${esc(d.title)}" />
+<meta property="og:description" content="${esc(String(d.description ?? '').slice(0, 240))}" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="${esc(pageUrl)}" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="${esc(d.title)}" />
+<meta name="twitter:description" content="${esc(String(d.description ?? '').slice(0, 240))}" />
 <link rel="canonical" href="${esc(pageUrl)}" />
 <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>
 <style>
@@ -65,7 +73,8 @@ export function datasetPageHtml(d, { pageUrl, appUrl, jsonLd }) {
 </style>
 </head>
 <body>
-<p><a href="${esc(appUrl)}">The Dataset Atlas</a> · curated entry</p>
+<main>
+<p><a href="${esc(appUrl)}#ds=${esc(d.id)}">The Dataset Atlas</a> · curated entry</p>
 <h1>${esc(d.title)}</h1>
 <p>${esc(d.description)}</p>
 <p class="meta">
@@ -77,6 +86,7 @@ export function datasetPageHtml(d, { pageUrl, appUrl, jsonLd }) {
 </p>
 <p><a href="${esc(source)}">Source page</a>${resources.map((r) => ` · <a href="${esc(r.url)}">${r.kind === 'api' ? 'API' : 'File'}: ${esc(r.label || r.format)}</a>`).join('')} · <a href="${esc(appUrl)}#ds=${esc(d.id)}">Open in the atlas</a></p>
 <p class="note">${esc(use.note)} A successful link check is not a guarantee that the file matches this description.</p>
+</main>
 </body>
 </html>
 `;

@@ -53,3 +53,11 @@ test('meta descriptions truncate text before HTML entity escaping', () => {
   const html = render(sanitizeEntry({ ...entry, description: 'a'.repeat(239) + '&tail' }));
   assert.match(html, new RegExp(`content="${'a'.repeat(239)}&amp;"`));
 });
+
+test('crawlable dataset pages publish Open Graph tags and a main landmark', () => {
+  const html = render(sanitizeEntry(entry));
+  assert.match(html, /property="og:title"/);
+  assert.match(html, /property="og:url"/);
+  assert.match(html, /<main>/);
+  assert.match(html, /index\.html#ds=dexample/);
+});

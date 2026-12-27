@@ -1,5 +1,5 @@
 /** CSV parsing runs off the UI thread. Parquet loads DuckDB only on demand. */
-import { MAX_ROWS, MAX_COLUMNS } from '../data-table.js';
+import { MAX_ROWS, MAX_COLUMNS, formatParquetValue } from '../data-table.js';
 
 export function readCsv(text, delimiter) {
   return new Promise((resolve, reject) => {
@@ -27,9 +27,19 @@ export async function readParquet(file) {
     const count = await conn.query("SELECT count(*) AS n FROM 'local.parquet'");
     if (Number(count.toArray()[0].n) > MAX_ROWS) throw new Error('File exceeds 100,000 rows');
     const result = await conn.query("SELECT * FROM 'local.parquet'");
-    const columns = result.schema.fields.map((f) => f.name);
+    const fields = result.schema.fields;
+    const columns = fields.map((f) => f.name);
     if (columns.length > MAX_COLUMNS) throw new Error('File exceeds 80 columns');
-    const rows = result.toArray().map((r) => columns.map((c) => r[c] === null ? '' : String(r[c])));
+    const rows = result.toArray().map((r) => columns.map((c, i) => {
+      const value = r[c];
+      const typeName = String(fields[i]?.type ?? '');
+      if (/timestamp/i.test(typeName) && (typeof value === 'number' || typeof value === 'bigint')) {
+        const millis = Number(value);
+        const date = new Date(millis > 1e14 ? millis / 1000 : millis);
+        if (!Number.isNaN(date.getTime())) return date.toISOString();
+      }
+      return formatParquetValue(value);
+    }));
     return { columns, rows };
   } finally {
     // Cleanup failures must not hide a read error or leave the worker/blob alive.

@@ -1,7 +1,8 @@
 import { test, expect } from '@playwright/test';
 async function ready(page) {
   await page.goto('/'); await expect(page.locator('#global-count')).not.toHaveText('0');
-  if (await page.locator('#welcome-skip').isVisible()) await page.locator('#welcome-skip').click();
+  await expect(page.locator('#welcome-skip')).toBeVisible();
+  await page.locator('#welcome-skip').click();
 }
 test('filter errors explain invalid years, preserve applied scope and clear on reset', async ({ page }) => {
   await ready(page);

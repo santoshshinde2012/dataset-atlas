@@ -1074,7 +1074,7 @@
    "region": "middle-east",
    "source": "KAPSARC Data Portal (NOAA Integrated Surface Data)",
    "sourceType": "research",
-   "url": "https://datasource.kapsarc.org/explore/dataset/saudi-hourly-weather-data/",
+   "url": "https://datasource.kapsarc.org/explore/assets/saudi-hourly-weather-data/",
    "formats": [
     "CSV",
     "JSON",
@@ -1092,7 +1092,7 @@
     "SA"
    ],
    "verified": "2026-12-26",
-   "landingPage": "https://datasource.kapsarc.org/explore/dataset/saudi-hourly-weather-data/",
+   "landingPage": "https://datasource.kapsarc.org/explore/assets/saudi-hourly-weather-data/",
    "providerId": "datasource",
    "resources": [],
    "coverageKind": "tagged-countries"
@@ -1132,7 +1132,7 @@
    "region": "north-america",
    "source": "NOAA NCEI",
    "sourceType": "gov-portal",
-   "url": "https://www.ncei.noaa.gov/stormevents/",
+   "url": "https://www.ncei.noaa.gov/access/storm-events-database/",
    "formats": [
     "CSV"
    ],
@@ -1147,7 +1147,7 @@
     "US"
    ],
    "verified": "2026-12-26",
-   "landingPage": "https://www.ncei.noaa.gov/stormevents/",
+   "landingPage": "https://www.ncei.noaa.gov/access/storm-events-database/",
    "providerId": "ncei",
    "resources": [],
    "coverageKind": "tagged-countries"
@@ -1682,7 +1682,7 @@
    "region": "middle-east",
    "source": "KAPSARC Data Portal (GASTAT)",
    "sourceType": "research",
-   "url": "https://datasource.kapsarc.org/explore/dataset/population-by-detailed-age-gender-governorate-nationality-and-region/",
+   "url": "https://datasource.kapsarc.org/explore/assets/population-by-detailed-age-gender-governorate-nationality-and-region/",
    "formats": [
     "CSV",
     "JSON",
@@ -1699,7 +1699,7 @@
     "SA"
    ],
    "verified": "2026-12-27",
-   "landingPage": "https://datasource.kapsarc.org/explore/dataset/population-by-detailed-age-gender-governorate-nationality-and-region/",
+   "landingPage": "https://datasource.kapsarc.org/explore/assets/population-by-detailed-age-gender-governorate-nationality-and-region/",
    "providerId": "datasource",
    "resources": [],
    "coverageKind": "tagged-countries"
@@ -2185,7 +2185,7 @@
    "region": "latin-america",
    "source": "Ministerio de Economía (INDEC) / datos.gob.ar",
    "sourceType": "gov-portal",
-   "url": "https://datos.gob.ar/dataset/sspm-producto-interno-bruto-precios-mercado-precios-constantes-base-2004",
+   "url": "https://datos.gob.ar/dataset/producto-interno-bruto-a-precios-de-mercado-precios-constantes-base-2004",
    "formats": [
     "CSV"
    ],
@@ -2199,10 +2199,23 @@
    "countries": [
     "AR"
    ],
-   "verified": "2026-12-21",
-   "landingPage": "https://datos.gob.ar/dataset/sspm-producto-interno-bruto-precios-mercado-precios-constantes-base-2004",
+   "verified": "2026-12-27",
+   "landingPage": "https://datos.gob.ar/dataset/producto-interno-bruto-a-precios-de-mercado-precios-constantes-base-2004",
    "providerId": "datos",
-   "resources": [],
+   "resources": [
+    {
+     "url": "https://infra.datos.gob.ar/catalog/sspm/dataset/6/distribution/6.1/download/producto-interno-bruto-valores-anuales-base-2004.csv",
+     "format": "CSV",
+     "kind": "download",
+     "label": "Annual GDP CSV"
+    },
+    {
+     "url": "https://infra.datos.gob.ar/catalog/sspm/dataset/6/distribution/6.2/download/producto-interno-bruto-valores-trimestrales-base-2004.csv",
+     "format": "CSV",
+     "kind": "download",
+     "label": "Quarterly GDP CSV"
+    }
+   ],
    "coverageKind": "tagged-countries"
   },
   {
@@ -3356,7 +3369,7 @@
    "region": "global",
    "source": "World Resources Institute",
    "sourceType": "ngo",
-   "url": "https://datasets.wri.org/dataset/globalpowerplantdatabase",
+   "url": "https://datasets.wri.org/datasets/global-power-plant-database",
    "formats": [
     "CSV"
    ],
@@ -3368,7 +3381,7 @@
    "granularity": "point",
    "approxSizeMB": 10,
    "verified": "2026-12-26",
-   "landingPage": "https://datasets.wri.org/dataset/globalpowerplantdatabase",
+   "landingPage": "https://datasets.wri.org/datasets/global-power-plant-database",
    "providerId": "datasets",
    "resources": [],
    "coverageKind": "unknown"
@@ -3522,7 +3535,7 @@
    "region": "middle-east",
    "source": "KAPSARC Data Portal (Saudi Central Bank)",
    "sourceType": "research",
-   "url": "https://datasource.kapsarc.org/explore/dataset/electricity-consumption-by-sectors/",
+   "url": "https://datasource.kapsarc.org/explore/assets/electricity-consumption-by-sectors/",
    "formats": [
     "CSV",
     "JSON",
@@ -3539,7 +3552,7 @@
     "SA"
    ],
    "verified": "2026-12-26",
-   "landingPage": "https://datasource.kapsarc.org/explore/dataset/electricity-consumption-by-sectors/",
+   "landingPage": "https://datasource.kapsarc.org/explore/assets/electricity-consumption-by-sectors/",
    "providerId": "datasource",
    "resources": [],
    "coverageKind": "tagged-countries"
@@ -5965,18 +5978,18 @@
    "countries": [
     "NG"
    ],
-   "verified": "2026-11-26",
+   "verified": "2026-12-27",
    "landingPage": "https://data.humdata.org/dataset/cod-ab-nga",
    "providerId": "hdx",
    "resources": [
     {
-     "url": "https://data.humdata.org/dataset/81ac1d38-f603-4a98-804d-325c658599a3/resource/f1865f35-a07e-4de3-9183-e4222e475527/download/nga_admin_boundaries.xlsx",
+     "url": "https://data.humdata.org/dataset/81ac1d38-f603-4a98-804d-325c658599a3/resource/3da76c47-38dd-4888-93bf-d84e57a3129e/download/nga_admin_boundaries.xlsx",
      "format": "XLSX",
      "kind": "download",
      "label": "nga_admin_boundaries.xlsx"
     },
     {
-     "url": "https://data.humdata.org/dataset/81ac1d38-f603-4a98-804d-325c658599a3/resource/7e30ec96-7f29-4ee8-9f4c-77633b353cbb/download/nga_admin_boundaries.geojson.zip",
+     "url": "https://data.humdata.org/dataset/81ac1d38-f603-4a98-804d-325c658599a3/resource/244e0a9a-1cfc-4ceb-8866-674aad204b73/download/nga_admin_boundaries.geojson.zip",
      "format": "GeoJSON",
      "kind": "download",
      "label": "nga_admin_boundaries.geojson.zip"
@@ -6104,7 +6117,7 @@
     "IN"
    ],
    "verified": "2026-12-26",
-   "landingPage": "https://lgdirectory.gov.in/",
+   "landingPage": "https://lgdirectory.gov.in/downloadDirectory.do",
    "providerId": "lgd-india",
    "resources": [],
    "coverageKind": "tagged-countries"

@@ -1,17 +1,61 @@
 import { test, expect } from '@playwright/test';
 
+async function dismissWelcome(page) {
+  await expect(page.locator('#welcome-skip')).toBeVisible();
+  await page.locator('#welcome-skip').click();
+}
+
 test('loads the map and opens a regional dataset rail', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#boot-fallback')).toBeHidden();
   await expect(page.locator('#global-count')).not.toHaveText('0');
+  await dismissWelcome(page);
   await page.locator('#global-pill').click();
   await expect(page.locator('#card-rail')).toBeVisible();
   await expect(page.locator('#card-list .card').first()).toBeVisible();
 });
 
+test('workbench control matches the other top-bar actions', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#global-count')).not.toHaveText('0');
+  await dismissWelcome(page);
+  const workbench = page.locator('#workbench-btn');
+  await expect(workbench).toHaveCSS('border-top-style', 'solid');
+  await expect(workbench).not.toHaveCSS('padding-left', '0px');
+});
+
+test('compare dialog is centered in the viewport', async ({ page }) => {
+  await page.goto('/#r=global');
+  await expect(page.locator('#card-list .compare-btn').first()).toBeVisible();
+  await page.locator('#card-list .compare-btn').nth(0).click();
+  await page.locator('#card-list .compare-btn').nth(1).click();
+  await page.locator('#results-compare').click();
+  const modal = page.locator('#compare-modal');
+  await expect(modal).toBeVisible();
+  const box = await modal.locator('.compare-inner').boundingBox();
+  const viewport = page.viewportSize();
+  expect(box.x).toBeGreaterThan(40);
+  expect(box.y).toBeGreaterThan(20);
+  expect(box.x + box.width).toBeLessThan(viewport.width - 40);
+});
+
+test('welcome dialog takes focus and closes with Escape', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#welcome-skip')).toBeVisible();
+  await expect(page.locator('#welcome-skip')).toBeFocused();
+  const box = await page.locator('#welcome-card').boundingBox();
+  const viewport = page.viewportSize();
+  expect(box.x).toBeGreaterThan(200);
+  expect(box.y).toBeGreaterThan(80);
+  expect(box.x + box.width).toBeLessThan(viewport.width - 200);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#welcome-card')).not.toBeVisible();
+});
+
 test('projection and theme controls announce their current state and next action', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#global-count')).not.toHaveText('0');
+  await dismissWelcome(page);
   await expect(page.locator('#proj-globe')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#proj-flat')).toHaveAttribute('aria-pressed', 'false');
   await page.locator('#proj-flat').click();
@@ -26,6 +70,7 @@ test('keyboard focus stops globe motion so the focused region stays in place', a
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');
   await expect(page.locator('#global-count')).not.toHaveText('0');
+  await dismissWelcome(page);
   const region = page.locator('.region-node:visible').first();
   await region.focus();
   const position = await region.getAttribute('transform');
@@ -69,6 +114,7 @@ test('searches the catalog and restores a shared view', async ({ page }) => {
 test('word-order-independent search finds known datasets', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#global-count')).not.toHaveText('0');
+  await dismissWelcome(page);
   await page.locator('#search-input').fill('India crop production');
   await expect(page.locator('#card-list .card').first()).toBeVisible();
   await expect(page.locator('#card-list')).toContainText('Crop Production in India');
@@ -79,7 +125,7 @@ test('the deploy package omits repository-only files', async ({ request }) => {
   for (const path of ['/README.md', '/scripts/atlas-mcp.js', '/js/catalog-metadata.js', '/js/lib.js']) {
     expect((await request.get(path)).status()).toBe(404);
   }
-  for (const path of ['/vendor/d3.LICENSE', '/vendor/topojson-client.LICENSE', '/sitemap.xml', '/robots.txt']) {
+  for (const path of ['/vendor/d3.LICENSE', '/vendor/topojson-client.LICENSE', '/sitemap.xml', '/robots.txt', '/live-atlas.png']) {
     expect((await request.get(path)).status()).toBe(200);
   }
   const sitemap = await (await request.get('/sitemap.xml')).text();
@@ -106,6 +152,7 @@ test('pins a dataset and exports the passport manifest', async ({ page }) => {
 test('research workbench checks fit and exports evidence-backed handoff', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#global-count')).not.toHaveText('0');
+  await dismissWelcome(page);
   await page.locator('#workbench-btn').click();
   await expect(page.locator('.workbench-card')).toHaveCount(5);
   await page.locator('#fit-country').selectOption('US');
@@ -136,6 +183,7 @@ test('mobile actions fit and the workbench contains keyboard focus', async ({ pa
   await page.setViewportSize({ width: 320, height: 700 });
   await page.goto('/');
   await expect(page.locator('#global-count')).not.toHaveText('0');
+  await dismissWelcome(page);
   for (const id of ['#proj-globe', '#proj-flat', '#theme-toggle', '#workbench-btn', '#passport-btn']) {
     const box = await page.locator(id).boundingBox();
     expect(box.x).toBeGreaterThanOrEqual(0);

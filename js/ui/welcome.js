@@ -1,6 +1,7 @@
 /** First-visit orientation card: three steps and a guided CTA, shown once. */
-import { $, el } from '../utils/dom.js';
+import { $ } from '../utils/dom.js';
 import { icon } from '../icons.js';
+import { trapModalFocus } from './focus-trap.js';
 
 const FLAG = 'atlas-welcomed';
 
@@ -12,7 +13,7 @@ export function initWelcome({ store }) {
 
   const card = $('#welcome-card');
   card.innerHTML = `
-    <h2>Find a usable dataset, not just a page</h2>
+    <h2 id="welcome-title">Find a usable dataset, not just a page</h2>
     <ol class="welcome-steps">
       <li>${icon('globe')} <div><b>Pick a region</b><span>click a glowing node — or any single country</span></div></li>
       <li>${icon('layers')} <div><b>Pick a domain</b><span>the dock above recolors the whole map</span></div></li>
@@ -22,23 +23,19 @@ export function initWelcome({ store }) {
       <button class="primary" id="welcome-try">${icon('search')} Try it: India's datasets</button>
       <button id="welcome-skip">Explore on my own</button>
     </div>`;
-  card.hidden = false;
 
-  // any real interaction with the app dismisses the card too; the listener
-  // is only removed once the card is actually dismissed, so a tap on the
-  // card's own text can never disarm the outside-click behavior
-  const bail = (e) => {
-    if (!card.hidden && !card.contains(e.target)) dismiss();
-  };
   const dismiss = () => {
-    card.hidden = true;
+    if (card.open) card.close();
     try { localStorage.setItem(FLAG, '1'); } catch { /* session-only */ }
-    removeEventListener('pointerdown', bail, true);
   };
   $('#welcome-skip').onclick = dismiss;
   $('#welcome-try').onclick = () => {
     dismiss();
     store.actions.selectRegion('asia', 'IN');
   };
-  addEventListener('pointerdown', bail, true);
+  card.addEventListener('click', (event) => { if (event.target === card) dismiss(); });
+  card.addEventListener('cancel', (event) => { event.preventDefault(); dismiss(); });
+  card.addEventListener('keydown', (event) => trapModalFocus(card, event));
+  card.showModal();
+  $('#welcome-skip').focus();
 }

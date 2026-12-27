@@ -49,6 +49,22 @@ export function parseDelimited(text, delimiter = ',') {
   });
   return { columns, rows };
 }
+/** Render DuckDB/Parquet cell values as readable table text. */
+export function formatParquetValue(value) {
+  if (value === null || value === undefined) return '';
+  if (typeof value === 'bigint') return value.toString();
+  if (value instanceof Date && !Number.isNaN(value.getTime())) return value.toISOString();
+  if (typeof value === 'number' && Number.isFinite(value)) {
+    return Number.isInteger(value) ? String(value) : String(Number(value.toPrecision(8)));
+  }
+  if (typeof ArrayBuffer !== 'undefined' && (value instanceof ArrayBuffer || ArrayBuffer.isView(value))) {
+    const bytes = value instanceof ArrayBuffer ? new Uint8Array(value) : new Uint8Array(value.buffer, value.byteOffset, value.byteLength);
+    try { return new TextDecoder('utf-8', { fatal: true }).decode(bytes); }
+    catch { return [...bytes].join(' '); }
+  }
+  return String(value);
+}
+
 export function numericValue(value) {
   if (value === null || value === undefined || String(value).trim() === '') return null;
   const n = Number(value); return Number.isFinite(n) ? n : null;

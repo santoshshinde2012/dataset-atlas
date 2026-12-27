@@ -98,6 +98,12 @@ test('author marketing links are https and published in the shell', () => {
   assert.deepEqual(catalogJsonLd('https://example.test/', 1).creator, personJsonLd());
 });
 
+test('catalog refresh checks recorded resource URLs as well as landing pages', () => {
+  const refresh = read('scripts/refresh-catalog.js');
+  assert.match(refresh, /d\.resources/);
+  assert.match(refresh, /resource\.url/);
+});
+
 test('a crawlable dataset page opens the map card instead of importing a pin', () => {
   const html = datasetPageHtml({
     id: 'dabc123',

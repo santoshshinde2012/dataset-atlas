@@ -103,7 +103,7 @@ When editing the catalog, link to the specific dataset page and run `npm run val
 | [CI](.github/workflows/ci.yml) | Push, pull request, or deployment verification | Syntax, unit, catalog, and browser checks |
 | [Deploy](.github/workflows/deploy-pages.yml) | Push to `main` or manual dispatch | Publishes to GitHub Pages only after CI succeeds |
 
-Catalog link checks and source-metadata updates run locally with `npm run refresh`. A dead link makes that command exit 1 so a maintainer can replace or remove the broken entry. Kaggle metadata checks are optional and use `KAGGLE_USERNAME` and `KAGGLE_KEY` when those environment variables are set.
+Catalog link checks and source-metadata updates run locally with `npm run refresh`. The sweep checks landing pages and recorded file or API URLs. A dead link makes that command exit 1 so a maintainer can replace or remove the broken entry. Kaggle metadata checks are optional and use `KAGGLE_USERNAME` and `KAGGLE_KEY` when those environment variables are set.
 
 GitHub Pages publishes only `dist/`, which contains the application shell, browser modules, map data, catalog, and vendored libraries. It excludes repository documentation, test tools, MCP scripts, and local development files. Other static hosts can serve `dist/`; see [deployment guidance](docs/deployment-free-cloud.md).
 

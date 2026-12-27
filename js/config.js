@@ -84,7 +84,7 @@ export const PRESETS = [
       'https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-monthly-means?tab=overview',
       'https://registry.opendata.aws/nex-gddp-cmip6/',
       'https://github.com/owid/co2-data',
-      'https://www.ncei.noaa.gov/stormevents/',
+      'https://www.ncei.noaa.gov/access/storm-events-database/',
       'https://registry.opendata.aws/deafrica-chirps/',
     ],
   },
@@ -103,7 +103,7 @@ export const PRESETS = [
     bundle: [
       'https://github.com/owid/energy-data',
       'https://data.open-power-system-data.org/time_series/',
-      'https://datasets.wri.org/dataset/globalpowerplantdatabase',
+      'https://datasets.wri.org/datasets/global-power-plant-database',
       'https://www.eia.gov/electricity/data/eia923/',
       'https://www.mbie.govt.nz/building-and-energy/energy-and-natural-resources/energy-statistics-and-modelling/energy-statistics/electricity-statistics',
     ],

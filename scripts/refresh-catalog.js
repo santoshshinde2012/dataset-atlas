@@ -2,7 +2,8 @@
 /**
  * Dynamic catalog refresh — keeps the atlas current without a backend.
  *
- * 1. Liveness sweep: fetches every catalog URL and classifies it
+ * 1. Liveness sweep: fetches every catalog landing URL and every recorded
+ *    resource URL, then classifies each response
  *    (ok / blocked-by-bot-wall / dead / transient-error).
  * 2. Source metadata enrichment: public APIs may report when a source page,
  *    repository, or package changed. This is stored separately from the
@@ -135,6 +136,15 @@ const workers = Array.from({ length: 8 }, async () => {
       d.verified = today; // per-entry provenance stamp shown as a card badge
     } else if (cls === 'blocked') report.blocked++;
     else report[cls === 'dead' ? 'dead' : 'transient'].push(`${status} ${d.title} — ${d.url}`);
+
+    for (const resource of d.resources || []) {
+      if (!resource?.url) continue;
+      const resourceStatus = (await get(resource.url)).status;
+      const resourceClass = classify(resourceStatus);
+      if (resourceClass === 'ok') report.ok++;
+      else if (resourceClass === 'blocked') report.blocked++;
+      else report[resourceClass === 'dead' ? 'dead' : 'transient'].push(`${resourceStatus} ${d.title} resource — ${resource.url}`);
+    }
 
     const u = new URL(d.url);
     for (const a of ADAPTERS) {
