@@ -10,7 +10,7 @@ const pilot = JSON.parse(readFileSync(new URL('../data/pilot.json', import.meta.
 const population = catalog.find((d) => /Population, total/.test(d.title));
 const energy = catalog.find((d) => d.url === 'https://github.com/owid/energy-data');
 const co2 = catalog.find((d) => d.url === 'https://github.com/owid/co2-data');
-const ready = async (page) => { await page.goto('/'); await expect(page.locator('#global-count')).not.toHaveText('0'); if (await page.locator('#welcome-skip').isVisible()) await page.locator('#welcome-skip').click(); };
+const ready = async (page) => { await page.goto('/'); await expect(page.locator('#global-count')).not.toHaveText('0'); await expect(page.locator('#welcome-skip')).toBeVisible(); await page.locator('#welcome-skip').click(); };
 const downloadContent = async (page, trigger) => {
   const event = page.waitForEvent('download'); await trigger(); const download = await event;
   return { name: download.suggestedFilename(), text: await readFile(await download.path(), 'utf8') };
@@ -148,6 +148,7 @@ test('Parquet files are profiled and exported through the lazy engine', async ({
   await page.locator('#explorer-file').setInputFiles(new URL('./fixtures/local-sample.parquet', import.meta.url).pathname);
   await expect(page.locator('#explorer-status')).toContainText('8 of 8 rows', { timeout: 60000 });
   await expect(page.locator('#explorer-table')).toContainText('id');
+  await expect(page.locator('#explorer-table')).not.toContainText('48,51,47,48');
   const csv = await downloadContent(page, () => page.locator('#explorer-export').click());
   expect(csv.text).toContain('bool_col');
 });

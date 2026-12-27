@@ -583,7 +583,7 @@
       "evidence": "https://ec.europa.eu/eurostat/web/products-datasets/-/nrg_bal_c"
     },
     {
-      "url": "https://datasets.wri.org/dataset/globalpowerplantdatabase",
+      "url": "https://datasets.wri.org/datasets/global-power-plant-database",
       "task": "energy",
       "countries": [],
       "level": "point",
@@ -596,7 +596,7 @@
         "plant id"
       ],
       "access": "Open the WRI source page for available distributions and terms. Aggregate plants to country-year before comparing to national series.",
-      "evidence": "https://datasets.wri.org/dataset/globalpowerplantdatabase"
+      "evidence": "https://datasets.wri.org/datasets/global-power-plant-database"
     },
     {
       "url": "https://openaq.org",
@@ -813,7 +813,7 @@
         "district",
         "lgd_code"
       ],
-      "evidence": "https://lgdirectory.gov.in/",
+      "evidence": "https://lgdirectory.gov.in/downloadDirectory.do",
       "preview": {
         "columns": [
           "state",
@@ -832,7 +832,7 @@
             "466"
           ]
         ],
-        "source": "https://lgdirectory.gov.in/"
+        "source": "https://lgdirectory.gov.in/downloadDirectory.do"
       }
     },
     {

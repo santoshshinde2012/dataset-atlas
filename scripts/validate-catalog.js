@@ -99,6 +99,11 @@ for (const d of entries) {
   if (!e) continue;
   if (d.resources) {
     if (e.resources.length !== d.resources.length) errors.push(`"${d.title}": resource URL rejected by sanitizer`);
+    for (const resource of e.resources) {
+      if (resource.kind === 'download' && resource.url === e.url) {
+        warnings.push(`"${d.title}": download resource repeats the landing URL`);
+      }
+    }
   }
 }
 

@@ -111,6 +111,7 @@ for (const file of files) {
   mkdirSync(dirname(destination), { recursive: true });
   copyFileSync(join(root, file), destination);
 }
+copyFileSync(join(root, 'docs/images/live-atlas.png'), join(output, 'live-atlas.png'));
 
 const catalog = buildCatalog(JSON.parse(readFileSync(join(root, 'data/catalog.json'), 'utf8')));
 const siteUrl = SITE_BASE;

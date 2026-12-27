@@ -1,7 +1,8 @@
 import { test, expect } from '@playwright/test';
 async function ready(page) {
   await page.goto('/'); await expect(page.locator('#global-count')).not.toHaveText('0');
-  if (await page.locator('#welcome-skip').isVisible()) await page.locator('#welcome-skip').click();
+  await expect(page.locator('#welcome-skip')).toBeVisible();
+  await page.locator('#welcome-skip').click();
   await page.locator('#global-pill').click(); await expect(page.locator('#card-list .card').first()).toBeVisible();
 }
 test('results controls and expandable evidence preserve pin and compare states', async ({ page }) => {

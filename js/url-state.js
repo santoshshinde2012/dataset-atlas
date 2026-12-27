@@ -6,7 +6,7 @@
  *
  * Params: d=domain r=region c=focusCountry q=search o=minOpenness
  *         st=sourceTypes f=formats srt=sort v=projection p=pin ids (share only)
- *         ds=dataset id to open once (not written back into the hash)
+ *         ds=dataset id to keep a crawlable card open across reload
  */
 import { practicalFilters } from './requirements.js';
 import { DOMAIN_META, REGION_META, SOURCE_TYPE_META, GLOBAL_REGION, FORMAT_ORDER } from './config.js';
@@ -31,6 +31,7 @@ export function serializeState(state, allFormats) {
   if (state.projection !== 'globe') p.set('v', state.projection);
   for (const key of ['startYear', 'endYear', 'level', 'resourceKind', 'country', 'reuse']) if (state[key]) p.set(key, state[key]);
   if (state.coverageMode && state.coverageMode !== 'candidate') p.set('coverageMode', state.coverageMode);
+  if (state.focusDataset && /^d[a-z0-9]+$/.test(state.focusDataset)) p.set('ds', state.focusDataset);
   return p.toString();
 }
 

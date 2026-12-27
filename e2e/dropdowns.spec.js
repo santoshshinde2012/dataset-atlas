@@ -3,7 +3,8 @@ import { test, expect } from '@playwright/test';
 async function ready(page) {
   await page.goto('/');
   await expect(page.locator('#global-count')).not.toHaveText('0');
-  if (await page.locator('#welcome-skip').isVisible()) await page.locator('#welcome-skip').click();
+  await expect(page.locator('#welcome-skip')).toBeVisible();
+  await page.locator('#welcome-skip').click();
   await expect(page.locator('[data-select="filter-country"]')).toBeVisible();
 }
 
@@ -72,7 +73,8 @@ test('shared dropdown works inside rerendered modal forms and closes with the mo
 test('mobile and dark dropdowns stay inside the viewport and beyond panel clipping', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
   await page.goto('/'); await expect(page.locator('#global-count')).not.toHaveText('0');
-  if (await page.locator('#welcome-skip').isVisible()) await page.locator('#welcome-skip').click();
+  await expect(page.locator('#welcome-skip')).toBeVisible();
+  await page.locator('#welcome-skip').click();
   await page.locator('#rail-expand').click();
   const country = page.locator('[data-select="filter-country"]');
   await country.click();
@@ -130,7 +132,8 @@ test('workspace navigation and live overview track included sources', async ({ p
 test('mobile workspace puts project transfers behind a keyboard-accessible disclosure', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
   await page.goto('/'); await expect(page.locator('#global-count')).not.toHaveText('0');
-  if (await page.locator('#welcome-skip').isVisible()) await page.locator('#welcome-skip').click();
+  await expect(page.locator('#welcome-skip')).toBeVisible();
+  await page.locator('#welcome-skip').click();
   await page.locator('#workbench-btn').click();
   await expect(page.locator('#project-share')).toBeHidden();
   await expect(page.locator('[data-select="workbench-task"]')).toBeInViewport();

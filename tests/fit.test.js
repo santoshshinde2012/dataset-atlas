@@ -39,7 +39,7 @@ test('verified energy pair joins on ISO and year; conflicting grains are flagged
   assert.equal(join.status, 'match');
   assert.ok(join.notes.some((n) => n.text.includes('iso_code')));
   assert.ok(join.notes.some((n) => /energy vs mass/i.test(n.text)));
-  const plant = get('globalpowerplantdatabase');
+  const plant = get('global-power-plant-database');
   assert.equal(assessJoin(energy.profile, plant.profile, energy.dataset, plant.dataset).status, 'conflict');
   assert.match(projectReport(pilot.tasks[2], [energy, co2], [energy, co2]), /Pair compatibility/);
 });

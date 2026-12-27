@@ -5,10 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>The Dataset Atlas — curated datasets you can actually use</title>
 <meta name="description" content="A map-first atlas of curated public-interest datasets. Region to domain to a verified file or an honest source page." />
-<meta name="theme-color" content="#070b14" />
+<meta name="theme-color" content="#f3f7fa" />
+<meta name="robots" content="index,follow" />
 <meta property="og:title" content="The Dataset Atlas" />
 <meta property="og:description" content="Find public datasets by region and domain, with verified files and join evidence." />
 <meta property="og:type" content="website" />
+<meta property="og:site_name" content="The Dataset Atlas" />
+<meta property="og:url" content="https://santoshshinde2012.github.io/dataset-atlas/" />
+<meta property="og:image" content="https://santoshshinde2012.github.io/dataset-atlas/live-atlas.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="The Dataset Atlas" />
+<meta name="twitter:description" content="Find public datasets by region and domain, with verified files and join evidence." />
+<meta name="twitter:image" content="https://santoshshinde2012.github.io/dataset-atlas/live-atlas.png" />
 <link rel="canonical" href="https://santoshshinde2012.github.io/dataset-atlas/" />
 <link rel="sitemap" type="application/xml" href="sitemap.xml" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"DataCatalog","name":"The Dataset Atlas","url":"https://santoshshinde2012.github.io/dataset-atlas/","description":"A curated, map-first catalog of public-interest datasets with verified access and join evidence.","license":"https://www.apache.org/licenses/LICENSE-2.0","creator":{"@type":"Person","name":"Santosh Shinde","url":"https://github.com/santoshshinde2012","sameAs":["https://github.com/santoshshinde2012","https://www.linkedin.com/in/shindesantosh","https://medium.com/@santosh-shinde"]}}</script>
@@ -276,7 +284,7 @@
 </dialog>
 
 <!-- first-visit orientation card (populated by js/ui/welcome.js) -->
-<div id="welcome-card" role="dialog" aria-label="Welcome to the Dataset Atlas" hidden></div>
+<dialog id="welcome-card" aria-labelledby="welcome-title"></dialog>
 
 <!-- shown when the module graph or data fails to load (e.g. opened via file://) -->
 <div id="boot-fallback" hidden>

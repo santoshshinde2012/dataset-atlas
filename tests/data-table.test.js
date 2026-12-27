@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseDelimited, tableCsv, MAX_COLUMNS, MAX_ROWS } from '../js/data-table.js';
+import { parseDelimited, tableCsv, formatParquetValue, MAX_COLUMNS, MAX_ROWS } from '../js/data-table.js';
 
 test('CSV round trips preserve rows whose fields are all missing', () => {
   for (const table of [
@@ -23,4 +23,11 @@ test('CSV accepts its exact row and column limits and rejects overflow', () => {
   const csv = 'value\n' + '1\n'.repeat(MAX_ROWS);
   assert.equal(parseDelimited(csv).rows.length, MAX_ROWS);
   assert.throws(() => parseDelimited(csv + '1\n'), /100,000 rows/);
+});
+
+test('Parquet cell values render as readable text', () => {
+  assert.equal(formatParquetValue(null), '');
+  assert.equal(formatParquetValue(1.100000023841858), '1.1');
+  assert.equal(formatParquetValue(new Date('2009-03-01T00:00:00.000Z')), '2009-03-01T00:00:00.000Z');
+  assert.equal(formatParquetValue(new TextEncoder().encode('03/01/09')), '03/01/09');
 });

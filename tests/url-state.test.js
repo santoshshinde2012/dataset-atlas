@@ -97,6 +97,13 @@ test('ds opens one dataset and is not rewritten as a pin share', () => {
   assert.equal(serialized.includes('p='), false);
 });
 
+test('an open crawlable dataset stays in the share hash', () => {
+  const serialized = serializeState({ ...baseState(), region: 'africa', focusDataset: 'dabc123' }, ['CSV', 'API']);
+  assert.match(serialized, /(?:^|&)ds=dabc123(?:&|$)/);
+  assert.equal(parseState('#' + serialized).dataset, 'dabc123');
+  assert.equal(serializeState({ ...baseState(), focusDataset: 'nope' }, ['CSV', 'API']).includes('ds='), false);
+});
+
 test('explicitly empty facets survive sharing and reload', () => {
   const state = { ...baseState(), sourceTypes: new Set(), formats: new Set() };
   const parsed = parseState(serializeState(state, ['CSV', 'API']));
